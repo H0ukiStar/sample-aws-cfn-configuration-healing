@@ -48,10 +48,10 @@ During the guided deployment, you will be prompted to provide:
 
 ### For more details, see these articles
 - **Qiita (日本語)**: [Durable Functions を用いて CloudFormation のドリフトを自動修復する](https://qiita.com/h0uk1st4r/items/2e6b02077baf64581f50)
-- **dev.to (English)**: [Automatically Healing CloudFormation Drift with Durable Functions]()
+- **dev.to (English)**: [Automatically Healing CloudFormation Drift with Durable Functions](https://dev.to/aws-builders/automatically-healing-cloudformation-drift-with-durable-functions-bhm)
 
 ## Notes
 
 * Author: H0ukiStar ([X](https://x.com/H0ukiStar) | [GitHub](https://github.com/H0ukiStar))
-* License: [MIT](https://github.com/H0ukiStar/sample-aws-cfn-configuration-healing/blob/LICENSE.md)
+* License: [MIT](https://github.com/H0ukiStar/sample-aws-cfn-configuration-healing/blob/main/LICENSE.md)
 * Repository: [sample-aws-cfn-configuration-healing](https://github.com/H0ukiStar/sample-aws-cfn-configuration-healing)
