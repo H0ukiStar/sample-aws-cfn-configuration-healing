@@ -1,0 +1,55 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: IAM Role for deploying sample.yaml CloudFormation stack
+
+Resources:
+  CloudFormationExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: sample-cfn-execution-role
+      Description: Execution role for deploying sample.yaml stack
+      AssumeRolePolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: cloudformation.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Ref CloudFormationExecutionPolicy
+      Tags:
+        - Key: Purpose
+          Value: CloudFormationExecution
+        - Key: Stack
+          Value: sample-drift-test
+
+  CloudFormationExecutionPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: sample-cfn-execution-policy
+      Description: Policy for CloudFormation to manage resources in sample.yaml
+      PolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Sid: SSMParameterAccess
+            Effect: Allow
+            Action:
+              - ssm:PutParameter
+              - ssm:DeleteParameter
+              - ssm:GetParameter
+              - ssm:GetParameters
+              - ssm:DescribeParameters
+              - ssm:AddTagsToResource
+              - ssm:RemoveTagsFromResource
+              - ssm:ListTagsForResource
+            Resource:
+              - !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/drift-test/*
+          - Sid: CloudFormationReadAccess
+            Effect: Allow
+            Action:
+              - cloudformation:DescribeStacks
+              - cloudformation:DescribeStackResources
+              - cloudformation:DescribeStackEvents
+              - cloudformation:GetTemplate
+              - cloudformation:ListStackResources
+            Resource:
+              - !Sub arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/sample-drift-test/*

@@ -1,0 +1,11 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: Stack for testing drift-aware change sets
+
+Resources:
+  TestParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /drift-test/sample
+      Type: String
+      Value: initial-value
+      Description: Parameter for drift testing

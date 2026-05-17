@@ -1,0 +1,45 @@
+AWSTemplateFormatVersion: 2010-09-09
+Transform: AWS::Serverless-2016-10-31
+Description: CloudFormation stack drift detection and automatic healing
+
+Parameters:
+  SnsTopicArn:
+    Type: String
+    Description: The ARN of the SNS topic for notifications
+
+Resources:
+  CloudFormationDriftHealer:
+    Type: AWS::Serverless::Function
+    Properties:
+      AutoPublishAlias: Alias
+      CodeUri: src/
+      Description: Detects CloudFormation stack drift and automatically creates/executes change sets to heal configuration drift
+      DurableConfig:
+        ExecutionTimeout: 1800
+      Environment:
+        Variables:
+          SNS_TOPIC_ARN: !Ref SnsTopicArn
+      FunctionName: cfn-drift-healing
+      Handler: lambda_function.lambda_handler
+      MemorySize: 128
+      PackageType: Zip
+      Policies:
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cloudformation:DetectStackDrift
+              - cloudformation:DetectStackResourceDrift
+              - cloudformation:CreateChangeSet
+              - cloudformation:DescribeChangeSet
+              - cloudformation:ExecuteChangeSet
+            Resource: !Sub arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/*
+          - Effect: Allow
+            Action:
+              - cloudformation:DescribeStackDriftDetectionStatus
+            Resource: '*'
+          - Effect: Allow
+            Action:
+              - sns:Publish
+            Resource: !Ref SnsTopicArn
+      Timeout: 300
+      Runtime: python3.14
